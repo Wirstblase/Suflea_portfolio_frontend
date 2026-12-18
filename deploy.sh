@@ -18,6 +18,8 @@ echo "==> syncing to ${PI_HOST}:${REMOTE_DIR}"
 rsync -av --delete \
     --no-owner --no-group \
     --exclude '.DS_Store' \
+    --exclude '.git' \
+    --exclude 'node_modules' \
     ./ "${PI_HOST}:${REMOTE_DIR}/"
 
 echo "done"
